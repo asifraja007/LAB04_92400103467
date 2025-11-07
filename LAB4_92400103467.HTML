@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Website - Asif Raja</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .header {
+      min-height: 100vh;
+      width: 100%;
+      background-image: linear-gradient(rgba(4,7,30,0.7), rgba(4,7,30,0.7)), url('Images/1643002391phpq7jr4d.jpeg');
+      background-position: center;
+      background-size: cover;
+      position: relative;
+    }
+
+    nav {
+      display: flex;
+      padding: 2% 6%;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav img {
+      width: 150px;
+    }
+
+    .nav-links {
+      flex: 1;
+      text-align: right;
+    }
+
+    .nav-links ul li {
+      list-style: none;
+      display: inline-block;
+      padding: 8px 12px;
+      position: relative;
+    }
+
+    .nav-links ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .nav-links ul li::after {
+      content: '';
+      width: 0%;
+      height: 2px;
+      background: #f44366;
+      display: block;
+      margin: auto;
+      transition: 0.5s;
+    }
+
+    .nav-links ul li:hover::after {
+      width: 100%;
+    }
+
+    .text-box {
+      width: 90%;
+      color: white;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .text-box h1 {
+      font-size: 50px;
+    }
+
+    .text-box p {
+      margin: 10px 0 40px;
+      font-size: 16px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      border: 1px solid #fff;
+      padding: 12px 34px;
+      font-size: 15px;
+      background: transparent;
+      cursor: pointer;
+      transition: 1s;
+    }
+
+    .hero-btn:hover {
+      border: 1px solid #f44366;
+      background: #f44366;
+    }
+
+    /* Courses */
+    .course {
+      width: 80%;
+      margin: auto;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    .course h1 {
+      font-size: 36px;
+      font-weight: 600;
+    }
+
+    .course p {
+      color: #777;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .row {
+      margin-top: 5%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .course-col {
+      flex-basis: 31%;
+      background: #fff3f3;
+      border-radius: 10px;
+      margin-bottom: 5%;
+      padding: 20px 12px;
+      box-sizing: border-box;
+      transition: 0.4s;
+    }
+
+    .course-col:hover {
+      box-shadow: 0 0 20px 0px rgba(0,0,0,0.2);
+    }
+
+    /* Campus */
+    .campus {
+      width: 80%;
+      margin: auto;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    .campus-col {
+      flex-basis: 32%;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .campus-col img {
+      width: 100%;
+      display: block;
+    }
+
+    .layer {
+      background: transparent;
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: 0.4s;
+    }
+
+    .layer:hover {
+      background: rgba(9,149,219,0.7);
+    }
+
+    .layer h3 {
+      position: absolute;
+      width: 100%;
+      color: white;
+      font-size: 30px;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: 0.4s;
+    }
+
+    .layer:hover h3 {
+      bottom: 49%;
+      opacity: 1;
+    }
+
+    /* Facilities */
+    .facilities {
+      width: 80%;
+      margin: auto;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    .facilities-col {
+      flex-basis: 31%;
+      border-radius: 10px;
+      margin-bottom: 5%;
+      text-align: left;
+    }
+
+    .facilities-col img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .facilities-col h3 {
+      margin-top: 16px;
+      margin-bottom: 15px;
+    }
+
+    /* Reviews */
+    .review {
+      width: 80%;
+      margin: auto;
+      padding-top: 100px;
+      text-align: center;
+    }
+
+    .review-col {
+      flex-basis: 44%;
+      border-radius: 10px;
+      margin-bottom: 5%;
+      text-align: left;
+      background: #fff3f3;
+      padding: 25px;
+      display: flex;
+    }
+
+    .review-col img {
+      height: 40px;
+      margin-left: 5px;
+      margin-right: 30px;
+      border-radius: 50%;
+    }
+
+    /* Action */
+    .action {
+      margin: 100px auto;
+      width: 80%;
+      background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('Images/banner2.jpg');
+      background-position: center;
+      background-size: cover;
+      border-radius: 10px;
+      text-align: center;
+      padding: 100px;
+    }
+
+    .action h1 {
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    /* Footer */
+    .footer {
+      width: 100%;
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    .footer h4 {
+      margin-bottom: 25px;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+
+    .icons .fa {
+      color: #f44366;
+      margin: 0 13px;
+      cursor: pointer;
+      padding: 18px 0;
+    }
+
+    .fa-heart-o {
+      color: red;
+    }
+
+    .smile {
+      color: aqua;
+    }
+  </style>
+</head>
+
+<body>
+  <section class="header">
+    <nav>
+      <a href="#"><img src="Images/MarwadiLoading.gif" alt="Logo"></a>
+      <div class="nav-links">
+        <ul>
+          <li><a href="#">HOME</a></li>
+          <li><a href="#">COURSES</a></li>
+          <li><a href="#">ABOUT</a></li>
+          <li><a href="#">CONTACT</a></li>
+          <li><a href="#">LOGIN</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="text-box">
+      <h1>Inspiring Minds, Transforming Lives</h1>
+      <p>Using advanced learning methods, we empower students to achieve excellence.</p>
+      <a href="#" class="hero-btn">Visit Us to Know More</a>
+    </div>
+  </section>
+
+  <section class="course">
+    <h1>Courses We Offer</h1>
+    <p>We provide a wide range of courses designed for innovation and success.</p>
+    <div class="row">
+      <div class="course-col">
+        <h3>Intermediate</h3>
+        <p>Comprehensive foundational courses for aspiring learners.</p>
+      </div>
+      <div class="course-col">
+        <h3>Degree</h3>
+        <p>Undergraduate programs focused on core technical skills and creativity.</p>
+      </div>
+      <div class="course-col">
+        <h3>Post Graduate</h3>
+        <p>Advanced research and specialization to shape future leaders.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="campus">
+    <h1>Our Campus</h1>
+    <p>Explore our vibrant and inspiring learning environment.</p>
+    <div class="row">
+      <div class="campus-col">
+        <img src="Images/london.png" alt="">
+        <div class="layer"><h3>Mumbai</h3></div>
+      </div>
+      <div class="campus-col">
+        <img src="Images/newyork.png" alt="">
+        <div class="layer"><h3>Chennai</h3></div>
+      </div>
+      <div class="campus-col">
+        <img src="Images/washington.png" alt="">
+        <div class="layer"><h3>Patna</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="facilities">
+    <h1>Our Facilities</h1>
+    <p>Providing state-of-the-art resources for all-round development.</p>
+    <div class="row">
+      <div class="facilities-col">
+        <img src="Images/library.png" alt="">
+        <h3>World Class Library</h3>
+        <p>Access a rich collection of resources and digital materials.</p>
+      </div>
+      <div class="facilities-col">
+        <img src="Images/cafeteria.png" alt="">
+        <h3>Tasty and Healthy Food</h3>
+        <p>Nutritious meals and snacks to keep students energized.</p>
+      </div>
+      <div class="facilities-col">
+        <img src="Images/basketball.png" alt="">
+        <h3>Sports and Recreation</h3>
+        <p>Excellent sports facilities for fitness and teamwork.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="review">
+    <h1>What Our Students Say</h1>
+    <div class="row">
+      <div class="review-col">
+        <img src="Images/user1.jpg" alt="">
+        <div>
+          <p>The college provides great facilities and guidance from expert faculty.</p>
+          <h3>Jane Foster</h3>
+        </div>
+      </div>
+      <div class="review-col">
+        <img src="Images/user2.jpg" alt="">
+        <div>
+          <p>Incredible experience with opportunities to grow both personally and professionally.</p>
+          <h3>Asif Raja</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="action">
+    <h1>Enroll in Our Various Online Courses</h1>
+    <a href="#" class="hero-btn">Contact Us</a>
+  </section>
+
+  <section class="footer">
+    <h4>About Us</h4>
+    <p>Our mission is to provide quality education and nurture innovation.<br>Be positive and smile always. <i class="fa fa-smile-o"></i></p>
+    <div class="icons">
+      <i class="fa fa-facebook"></i>
+      <i class="fa fa-instagram"></i>
+      <i class="fa fa-twitter"></i>
+      <i class="fa fa-linkedin"></i>
+    </div>
+    <p>Made with <i class="fa fa-heart-o"></i> by Asif Raja | All Rights Reserved.</p>
+  </section>
+</body>
+</html>
